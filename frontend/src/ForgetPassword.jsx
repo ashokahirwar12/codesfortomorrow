@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 
-const ResetPasswordForm = ({ onSubmit }) => {
-  const [Password, setPassword] = useState("");
-  const [ConfirmPassword, setConfirmPassword] = useState("");
+// Provide a default no-op function to prevent "onSubmit is not a function" error
+const ResetPasswordForm = ({ onSubmit = async () => {} }) => {
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState(false);
 
@@ -10,56 +11,53 @@ const ResetPasswordForm = ({ onSubmit }) => {
     e.preventDefault();
     setMessage("");
 
-    if (!Password || !ConfirmPassword) {
+    if (!password || !confirmPassword) {
       setMessage("Please fill in all fields.");
       return;
     }
 
-    if (Password !== ConfirmPassword) {
+    if (password !== confirmPassword) {
       setMessage("Passwords do not match.");
       return;
     }
 
     try {
-      await onSubmit(Password, ConfirmPassword);
+      await onSubmit(password, confirmPassword);
       setMessage("Password reset successfully.");
       setSuccess(true);
     } catch (error) {
-      setMessage(error.message || "Error resetting password.");
+      setMessage(error?.message || "Error resetting password.");
     }
   };
 
   return (
     <div>
       <h2>Reset Password</h2>
-
-      {message && (
-        <p>{message}</p>
-      )}
-
+      {message && <p>{message}</p>}
       {!success && (
         <form onSubmit={handleSubmit}>
           <div>
             <label>New Password:</label>
             <input
               type="password"
-              value={Password}
+              value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter new password"
+              autoComplete="new-password"
             />
           </div>
           <div>
             <label>Confirm Password:</label>
             <input
               type="password"
-              value={ConfirmPassword}
+              value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Confirm new password"
+              autoComplete="new-password"
             />
           </div>
-          <button type="submit">
-            Submit
-          </button>
+          <button type="submit">Submit</button>
+          navigate("/login");
         </form>
       )}
     </div>

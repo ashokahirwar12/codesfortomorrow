@@ -32,6 +32,7 @@ const Home = () => {
             Login
           </button>
         </Link>
+       
       </div>
     </>
   );

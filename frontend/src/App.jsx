@@ -5,6 +5,7 @@ import Login from "./Login";
 import Home from "./Home";
 import ForgetPassword from "./ForgetPassword";
 
+
 function App() {
   return (
     <>
@@ -15,6 +16,7 @@ function App() {
           <Route path="/home" element={<Home />}></Route>
           <Route path="/" element={<Home />}></Route>
           <Route path='/forget-password' element={<ForgetPassword/>}></Route>
+        
         </Routes>
       </BrowserRouter>
     </>

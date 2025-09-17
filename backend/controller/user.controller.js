@@ -80,7 +80,7 @@ export const forgetPassword = async (req, res) => {
     await user.save();
 
     const mailOptions = {
-      from: "your-email@gmail.com",
+      from: "ashokahirwar164@gmail.com",
       to: user.Email,
       subject: "Password Reset OTP",
       text: `Your OTP for password reset is: ${otp}. It is valid for 10 minutes.`,
